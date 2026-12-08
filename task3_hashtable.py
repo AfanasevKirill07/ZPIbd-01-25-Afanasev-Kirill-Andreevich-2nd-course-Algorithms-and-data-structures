@@ -1,5 +1,6 @@
 from typing import Any, List, Optional
 
+
 class HashTable:
     def __init__(self, capacity: int = 8, load_factor: float = 0.75):
         if capacity < 1:
