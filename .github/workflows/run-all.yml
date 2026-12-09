@@ -1,0 +1,39 @@
+name: Run all files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Run all Python files
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Use the non-interactive matplotlib backend so plt.show() does not block.
+      MPLBACKEND: Agg
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run all files
+        run: python run_all.py

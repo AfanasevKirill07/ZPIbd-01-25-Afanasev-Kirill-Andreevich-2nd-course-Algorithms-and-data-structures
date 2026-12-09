@@ -1,0 +1,4 @@
+# Third-party packages imported by the task scripts.
+numpy
+matplotlib
+pydantic>=2
